@@ -1,0 +1,7 @@
+AI Research Engineer Project | Smartphone-Based Multi-Disease Medical AI Platform
+
+Designed and developed an end-to-end medical AI system for skin tumor and anemia screening using Graph Neural Networks (GCN, GraphSAGE, GAT), Vision Transformers, Self-Supervised Learning, and Multi-Task Learning.
+Built graph-based medical image representations from lesion segmentation, clinical feature engineering, and transformer embeddings, achieving interpretable disease prediction through GNN + BiLSTM architectures.
+Implemented explainability (Grad-CAM, SHAP, GNNExplainer), uncertainty estimation, calibration, out-of-distribution detection, and robustness evaluation for trustworthy healthcare AI.
+Optimized models for edge deployment using quantization, pruning, knowledge distillation, TensorFlow Lite, and ONNX, enabling offline smartphone inference.
+Developed a complete mobile application integrating prediction, explanation, confidence estimation, and risk assessment workflows for real-world healthcare screening.

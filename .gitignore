@@ -1,6 +1,120 @@
-venv/
+# ─────────────────────────────────────────────────────────────────────────────
+# EdgeMed-X — .gitignore
+# Phase -1 deliverable: keeps the repo lean, reproducible, and GitHub-ready.
+# Local-only files (env, weights, datasets, notebooks checkpoints) stay out.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Python ──────────────────────────────────────────────────────────────────
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ── Virtual environments ────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.ENV/
+.python-version
+pyvenv.cfg
+
+# ── Jupyter / IPython ───────────────────────────────────────────────────────
 .ipynb_checkpoints/
-data/
-models/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+*.ipynb_meta
+
+# ── ML artefacts (model weights, checkpoints, logs) ─────────────────────────
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.safetensors
+*.onnx
+*.tflite
+*.h5
+*.hdf5
+*.pb
+*.npy
+*.npz
+*.bin
+checkpoints/
+runs/
+wandb/
+mlruns/
+logs/
+lightning_logs/
+
+# ── Datasets (large, do NOT push) ──────────────────────────────────────────
+datasets/
+data/raw/
+data/interim/
+data/processed/
+data/external/
+ISIC*/
+*isic*/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ── Environment / secrets ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+secrets.yaml
+
+# ── IDE / OS ────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+
+# ── Build / packaging ──────────────────────────────────────────────────────
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+coverage.xml
+*.cover
+
+# ── Phase-specific transient files ─────────────────────────────────────────
+experiments/*/checkpoints/
+experiments/*/logs/
+experiments/*/wandb/
+experiments/*/tb_logs/
+experiments/*/.hydra/
+*.tmp
+*.bak
+*.orig
