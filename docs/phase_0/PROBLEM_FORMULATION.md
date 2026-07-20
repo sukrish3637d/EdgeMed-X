@@ -1,0 +1,121 @@
+# Problem Formulation — EdgeMed-X
+
+> **Version:** v0.1 (preliminary; refresh at ≥ 10, ≥ 25, and at 50 papers).
+> **Owner:** EdgeMed-X repo. **Last updated:** 2026-07-20.
+> **Source-of-truth roadmap:** `complete roadmaps/main_roadmap.md` §"Project Scope" + `phase_0.md`.
+
+---
+
+## 1. Domain motivation
+
+Modern medical computer-vision is dominated by **cloud-only** deployment: dermatology support on a smartphone still routes the image to a GPU server. This is acceptable in a tertiary hospital, but **fails in rural and primary-care settings** for two reasons:
+1. *No reliable network.* Many primary health centres lack uplink bandwidth. Latency and intermittent connectivity break inference pipelines.
+2. *Privacy / patient consent friction.* Even when bandwidth exists, uploading identifying skin/eye photographs to remote servers routinely triggers consent gates that delay triage.
+
+A more useful system is one that runs **on-device** (smartphone, embedded board, browser tab). Edge inference also enables a richer product: *real-time* camera-based feedback for self-screening (anemia, lesion triage) without round-tripping data anywhere.
+
+This project addresses the engineering side of that vision: **can a clinically-meaningful medical-imaging CNN be trained and evaluated under resource budgets typical of a mobile-device deployment?**
+
+---
+
+## 2. Target application twin
+
+We study **two** parallel classification problems on the same engineering scaffold — they share models, data-loaders, training loops, and export code, but differ in domain and metric. Doing both lets us show that the *system* generalises, not just the model on one dataset.
+
+| Application | Input | Output | Primary dataset | Primary metric | Why it matters |
+|---|---|---|---|---|---|
+| **A. Skin-lesion triage** | Dermatoscope / phone RGB | 7-class lesion type (ISIC schema) | ISIC 2018 (Task 1) | Balanced accuracy + macro-F1 | Of all skin cancers, melanoma is curable if caught early. A phone-side triage model flags *"see a dermatologist now / by next month / cosmetic"* and is already a regulated product in the EU. |
+| **B. Anemia screening** | Phone camera, palpebral conjunctiva | Binary (anemic / not) or regression (Hb g/dL) | TBD (anemia corpus, see `DATASET_SURVEY.md` B1) | MAE for Hb in g/dL; or ROC-AUC for binary | WHO estimates ~ 1.8 B people are anaemic; 50% of women + children in low-income settings have no affordable screening. Conjunctiva pallor is the WHO-endorsed clinical sign. A phone-side estimator brings Hb testing to < 1 USD per screen. |
+
+Both applications inherit the same pipeline components: backbone CNN (ResNet / EfficientNet / Swin), optional SSL pretraining, optional segmentation of the lesion / eye ROI, optional GNN on superpixels, **and** TFLite / ONNX export for edge.
+
+---
+
+## 3. Research questions (RQ1–RQ4)
+
+| ID | Question | How we will answer it |
+|---|---|---|
+| **RQ1** | What CNN / transformer backbone + training recipe matches the ISIC 2018 leaderboard on a **single consumer GPU** (16 GB) within a 24-h training budget, without external datasets? | Train ≥ 4 backbones (ResNet-50, EfficientNet-B3, Swin-T, ViT-B) under identical augmentation, optimizer, schedule. Log Pareto curves of `{params, latency, accuracy, Dice}.` |
+| **RQ2** | Does **self-supervised pretraining** (SimCLR / MoCo-v3 / DINO) on lesion imagery close the gap when we shrink ISIC 2018 to a 1 k-image labelled subset, simulating the realistic world of small clinical datasets? | Run a labelled-size sweep (10 %, 25 %, 50 %, 100 % of labels) with both ImageNet-init and SSL-on-ISIC init. Measure AUC delta. |
+| **RQ3** | Can a **superpixel-graph branch** (SLIC → k-NN → GCN/GAT) on top of a CNN backbone improve worst-class recall on minority lesion types (dermatofibroma, vascular)? | Add a GNN head; report confusion matrices; isolate minority-class AUC. |
+| **RQ4** | What is the **end-to-end edge budget**: model size in MB, peak RAM, inference latency (warm/cold), and ROC-AUC loss after TFLite quantisation (FP32 → FP16 → INT8) on a phone-class CPU (Cortex-A76) / browser (WASM SIMD) / laptop (x86)? | Profile with `toolbox/deployment/export.py`, run a Quantisation-Aware Fine-Tune (QAF), report size-vs-AUC frontier. |
+
+> These four RQs are deliberately **measurable in < 50 GPU-hours**, **answerable with publicly available datasets**, and **transparent in the failure mode** so the next researcher doesn't have to repeat our dead-ends.
+
+---
+
+## 4. Objectives & non-objectives
+
+### In-scope objectives
+1. Reproduce **at least one paper's headline number** on ISIC 2018 to validate the scaffold (per `docs/REPOSITORY_NOTES/EVALUATION_FRAMEWORK.md`).
+2. Train ≥ 4 backbones; produce **Pareto frontier plots** (size × latency × accuracy × worst-class AUC).
+3. Demonstrate an **on-device deployment** with measured latency (TFLite + ONNX + optionally PyTorch-LiteRT/EdgeTPU).
+4. Add XAI overlays (Grad-CAM, IG, GNNExplainer) on ≥ 1 model, reviewed qualitatively.
+5. Reproducible `python -m edgemed.<task>` entry-points + a one-line `docs/RUN.md` per task.
+
+### Non-objectives (explicit exclusions)
+- ❌ NOT aiming for SOTA on ISIC 2018 (community pipeline is much larger).
+- ❌ NOT doing a clinical trial / IRB process.
+- ❌ NOT designing new backbone architectures.
+- ❌ NOT training on private hospital data.
+- ❌ NOT claiming regulatory (FDA / CE) clearance.
+
+---
+
+## 5. Proposed methodology (high-level)
+
+```
+                  ┌──────────────────────────────┐
+   raw image ───▶ │  preprocessing + aug (Imp.)  │  albumentations
+                  └──────────────┬───────────────┘
+                                 ▼
+                  ┌──────────────────────────────┐
+                  │   optional SSL pretraining   │  SimCLR / MoCo-v3 / DINO
+                  │   (ImageNet-1k subset + ISIC)│  on unlabelled pool
+                  └──────────────┬───────────────┘
+                                 ▼
+                  ┌──────────────────────────────┐
+                  │   supervised backbone        │  ResNet/EffNet/Swin/ViT
+                  │   (ISIC 2018 / anemia)       │
+                  └──────────────┬───────────────┘
+                                 ▼
+                  ┌──────────────────────────────┐
+                  │   optional GNN branch        │  SLIC superpixel + GAT
+                  │   (RQ3 only)                 │  via torch-geometric
+                  └──────────────┬───────────────┘
+                                 ▼
+                  ┌──────────────────────────────┐
+                  │   XAI overlay (Grad-CAM etc.)│  Captum + Grad-CAM
+                  └──────────────┬───────────────┘
+                                 ▼
+                  ┌──────────────────────────────┐
+                  │   export + quantisation      │  TFLite / ONNX / FP16 / INT8
+                  │   + on-device benchmark      │  latency, RAM, AUC drop
+                  └──────────────────────────────┘
+```
+
+---
+
+## 6. Engineering constraints (must be respected throughout)
+
+| Constraint | Value | Where enforced |
+|---|---|---|
+| Single consumer GPU | ≤ 16 GB VRAM | batch-size sweep |
+| Pretraining budget | ≤ 24 GPU-h | `toolbox/ssl/` time-budget assertions |
+| Edge target | ≤ 25 MB FP32, ≤ 12 MB INT8 | `toolbox/deployment/export.py` size gate |
+| Training reproducibility | 3 deterministic seeds; report mean ± std | `toolbox/<task>/seed.py` |
+| Consent / privacy | No PHI, public datasets only | `.gitignore` data dirs, `docs/DATA_POLICY.md` (TBD) |
+| License | All third-party code must be compatible with MIT/Apache-2 | `requirements*.txt` pinning + `repositories/<each>/NOTE.md` |
+
+---
+
+## 7. Success criteria for Phase 0 → Phase 1 hand-off
+
+Phase 0 (literature review) is **complete** only when:
+- [ ] 30–50 papers entered into `papers.csv` (with matching paper-notes in `research-library/*`).
+- [ ] RQ1–RQ4 frozen above (or revised with cited justification).
+- [ ] ≥ 4 tumor + ≥ 2 anemia datasets detailed in `DATASET_SURVEY.md` (with public-download link or rejection-reason).
+- [ ] `LITERATURE_REVIEW_v1.md` compiled from paper-notes (≥ 8 sections).
+- [ ] Tag `phase-0-complete` cut on `main`.
+
+If at the 50-paper mark any RQ has become infeasible under the constraints in §6, **revise the RQ here, do not delete it** — keep the revision history in the commit log of this file.
