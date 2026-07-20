@@ -1,10 +1,10 @@
-"""Append rows 10 and 11 to docs/phase_0/papers.csv for commit 2 (DenseNet + ConvNeXt)."""
+"""Append rows 12 and 13 to docs/phase_0/papers.csv for commit 3 (DeiT + PVT)."""
 from pathlib import Path
 
 p = Path("docs/phase_0/papers.csv")
 rows = [
-    '10,classification,densenet_dense_connectivity,"Densely Connected Convolutional Networks","Huang, Liu, van der Maaten, Weinberger",2017,CVPR,ImageNet,DenseNet-201,Top-5 error,6.34%,"Dense feature reuse via concatenation inside dense blocks; achieves ResNet-152 accuracy with significantly fewer parameters","Higher memory usage during training due to feature concatenation","Include DenseNet-121 in EdgeMed backbone benchmark",research-library/classification/cvpr_huang_2017.md,2026-07-20,huang2017densenet',
-    '11,classification,modernized_cnn_2020s,"A ConvNet for the 2020s","Liu, Mao, Wu, Feichtenhofer, Darrell, Xie",2022,CVPR,"ImageNet-1k; ImageNet-22k",ConvNeXt-T,Top-1 accuracy,82.1%,"Modernized ConvNet design matching transformer performance while remaining CNN-based","Higher activation memory than EfficientNet","Benchmark ConvNeXt-T against Swin-T for medical image classification",research-library/classification/cvpr_liu_2022.md,2026-07-20,liu2022convnext',
+    '12,transformers,data_efficient_transformer_distillation,"Training data-efficient image transformers & distillation through attention","Touvron, Cord, Douze, Massa, Sablayrolles, Jegou",2021,ICML,ImageNet-1k,DeiT-S,Top-1 accuracy,79.8%,"Adds a distillation token so a CNN teacher (RegNet) can supervise a pure-transformer student; enables data-efficient ViT training without JFT scale","Single 14x14 feature map so no pyramid for dense prediction; DeiT-B at 86M params has same edge budget as ViT-B","Add DeiT-S to EdgeMed backbone benchmark",research-library/transformers/icml_touvron_2021.md,2026-07-20,touvron2021deit',
+    '13,transformers,pyramid_vision_transformer,"Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions","Wang, Xie, Li, Fan, Song, Liang, Lu, Luo, Shao",2021,ICCV,ImageNet-1k,PVT-Small,Top-1 accuracy,79.8%,"Pure-attention backbone emitting multi-scale feature pyramids via spatial-reduction attention; first transformer compatible with FPN/U-Net decoders","Positional embeddings need re-interpolation for non-standard resolutions; SRA attends globally losing locality that Swin recovers via shifted windows","Backbone for Phase 2 segmentation; compare PVT-Tiny to ResNet-50 size and Swin-T",research-library/transformers/iccv_wang_2021.md,2026-07-20,wang2021pvt',
 ]
 with p.open("a", encoding="utf-8", newline="\n") as f:
     for r in rows:

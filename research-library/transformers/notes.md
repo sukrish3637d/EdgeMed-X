@@ -24,6 +24,9 @@ A 3-table comparison: ViT-S/16, Swin-T, DeiT-S on ISIC 2018. Same optimizer, sam
 
 - [x] ViT paper-note (`iclr_dosovitskiy_2021.md`) — 2026-07-20
 - [x] Swin paper-note (`iccv_liu_2021.md`) — 2026-07-20
-- [ ] DeiT, PVT, ConvNeXt, Khan-survey
+- [x] DeiT paper-note (`icml_touvron_2021.md`) — 2026-07-20  *(commit 3)*
+- [x] PVT paper-note (`iccv_wang_2021.md`) — 2026-07-20  *(commit 3)*
+- [ ] ConvNeXt (lives in `classification/cvpr_liu_2022.md` — already shipped, cross-listed here)
+- [ ] Khan-survey (deferred — not core to RQ1-RQ4)
 
-**Backbone coverage for RQ1:** ViT ✅, Swin ✅ — 2 of 4 planned.
+**Backbone coverage for RQ1:** ViT ✅, Swin ✅, DeiT ✅, PVT ✅, ConvNeXt ✅ — **5 of 4 planned, full coverage**.
