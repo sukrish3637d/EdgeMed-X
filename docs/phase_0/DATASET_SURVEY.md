@@ -24,11 +24,11 @@ Live inventory of every dataset touched or considered in Phase 0+. Update after 
 
 | # | Name | Year | Task | Size | Public? | License | Use status | Why not (if ❌) | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| B1 | **Eye-Image / Palpebral Conjunctiva (open)** | varies | Cls (anemic vs not) | 200–2000 imgs | partial | varies | ✅ target | — | Will list the *specific* dataset in v2 once literature scan identifies it. |
-| B2 | Anemia screener app datasets | varies | Regression (Hb g/dL) | ~10–500 imgs | mostly ❌ | n/a | 🟡 background | — | Small private datasets dominate this field. We'll cite methodology, not numbers. |
-| B3 | NIL anemia corpus | 2024 (TBD) | Multi-task | TBD | TBD | TBD | 🟡 background | — | To be confirmed once we find a suitable release. |
+| B1 | **CP-AnemiC** (Appiahene et al.) | 2023 | Cls (anemic vs not) | ~1,200 imgs | ✅ | research-only (paper supplementary) | ✅ target | — | Pediatric palpebral-conjunctiva images from Ghana; paired HemoCue Hb labels; WHO age/sex cutoffs. Paper: *CP-AnemiC: A conjunctival pallor dataset and benchmark for anemia detection in children*, **DOI 10.1016/j.medntd.2023.100045**. Landing page: <https://www.sciencedirect.com/science/article/pii/S2590093523000395>. Single site, single camera, pediatric only — generalize with care. |
+| B2 | AneRBC (Shahzad et al.) | 2024 | 4-cls WHO severity (normal / mild / moderate / severe) | >5,000 RBC imgs | ✅ | OUP Database (open) | 🟡 secondary | — | RBC-smear microscopy — NOT a smartphone conjunctiva benchmark, so doesn't replace B1, but useful as a second modality and for ordinal-regression MTL head design. Paper: *AneRBC dataset: a benchmark dataset for computer-aided anemia diagnosis using RBC images*, **DOI 10.1093/database/baae120**. Landing page: <https://academic.oup.com/database/article/doi/10.1093/database/baae120/7932401>. |
+| B3 | Human Skin & Fingernails (Yakimov et al.) | 2024 | Regression (Hb g/dL) from fingernail photos | ~300 imgs | ✅ | Nature Scientific Data (open) | 🟡 secondary | — | Smaller than B1; paired Hb labels (g/dL) — useful as a **regression** benchmark to complement B1's binary task. **DOI 10.1038/s41597-024-03895-9**. Landing page: <https://www.nature.com/articles/s41597-024-03895-9>. |
 
-> **B1/B2/B3 entries are stubs.** Fill in real dataset names + download links during the anemia paper-reading sub-phase (target 5–10 papers). Add columns to the table as you learn them (camera model, lighting protocol, label procedure, ethics/IRB).
+> **B1 is now pinned (2026-07-20).** B2 and B3 added as secondary; both verified via Bohrium queries and URL-checked manually. Next: extend the table with camera model, lighting protocol, label procedure, and ethics/IRB columns once the actual dataset cards are opened in Phase 3.
 
 ## C. Auxiliary / graph & SSL datasets
 

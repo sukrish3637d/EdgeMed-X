@@ -22,4 +22,10 @@
 
 ## Status
 
-_(filled by Phase 0)_
+**2026-07-20 — Anemia unblocked.**
+
+- ❌ → ✅ **Dataset B1 pinned**: CP-AnemiC (Appiahene et al. 2023, *Medicine in Novel Technology and Devices*, DOI 10.1016/j.medntd.2023.100045). Public pediatric conjunctiva benchmark with binary anemia labels, ~1,200 images. Source: <https://www.sciencedirect.com/science/article/pii/S2590093523000395>. See `docs/phase_0/DATASET_SURVEY.md` §B1.
+- 🟡 secondary datasets added: AneRBC (Shahzad et al. 2024, RBC microscopy, WHO 4-class severity, DOI 10.1093/database/baae120); Yakimov et al. 2024 fingernail-Hb regression (Nature Scientific Data, DOI 10.1038/s41597-024-03895-9). See §B2 / §B3.
+- 2 paper-notes added: `research-library/anemia/medntd_appiahene_2023.md`, `research-library/anemia/database_shahzad_2024.md`.
+- Phase 3 (model) work now unblocked.
+- Open: still need ≥ 1 more anemia paper-note (target 3+) before literature review starts.
