@@ -23,7 +23,9 @@
 ## Status (Phase 0 progress)
 
 - [x] U-Net csv row (`papers.csv` paper_id=2) — 2026-07-20
+- [x] UNet++ paper-note (`dlmia_zhou_2018.md`) — 2026-07-20
+- [x] DeepLabV3+ paper-note (`eccv_chen_2018.md`) — 2026-07-20
 - [ ] U-Net paper-note (.md) — next batch
-- [ ] DeepLabV3+, UNet++, Attention U-Net, SegFormer, lesion_specific, metrics
+- [ ] Attention U-Net, SegFormer, lesion_specific, metrics
 
-**Segmentation coverage for RQ2/Phase 2:** U-Net ✅ (csv only) — 1 of 5 planned.
+**Segmentation coverage for RQ3/Phase 2:** U-Net ✅ (csv only), UNet++ ✅, DeepLabV3+ ✅ — **3 of 5 planned**. AtRous + ASPP family (DeepLabV3+) and nested-skip family (UNet++) both covered.
