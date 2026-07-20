@@ -33,6 +33,8 @@ For RTX 4050 + 1-year timeline, **MoCo-v3 with EfficientNet-B0 backbone** is the
 
 - [x] SimCLR paper-note (`icml_chen_2020.md`) — 2026-07-20
 - [x] MoCo-v2 paper-note (`arxiv_chen_2020_mocov2.md`) — 2026-07-20
-- [ ] MoCo-v3, BYOL, DINO, MAE, medical_ssl
+- [x] BYOL paper-note (`neurips_grill_2020.md`) — 2026-07-20
+- [x] MAE paper-note (`cvpr_he_2022.md`) — 2026-07-20
+- [ ] MoCo-v3, DINO, medical_ssl
 
-**SSL method coverage for RQ2:** SimCLR ✅, MoCo-v2 ✅ — 2 of 4 planned.
+**SSL method coverage for RQ2:** SimCLR ✅, MoCo-v2 ✅, BYOL ✅, MAE ✅ — **4 of 4 planned** (contrastive, queue-based, non-contrastive, masked-modeling).
