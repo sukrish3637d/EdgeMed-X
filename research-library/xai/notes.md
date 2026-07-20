@@ -22,6 +22,11 @@
 - Faithfulness (remove "important" pixels → confidence drop?)
 - Human-grounded (in Phase 17 we ask clinicians to score).
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled by Phase 0)_
+- [x] Captum csv row (`papers.csv` paper_id=11) — 2026-07-20
+- [x] Grad-CAM paper-note (`iccv_selvaraju_2017.md`) — 2026-07-20
+- [x] Grad-CAM++ paper-note (`wacv_chattopadhyay_2018.md`) — 2026-07-20
+- [ ] Integrated Gradients, SHAP, GNNExplainer paper-notes
+
+**XAI coverage for RQ5/Phase 11:** Captum ✅ (csv only), Grad-CAM ✅, Grad-CAM++ ✅ — **3 of 5 planned**. Gradient-based saliency family now covered (parent + multi-instance extension). Axiomatic and graph-specific methods still pending.
