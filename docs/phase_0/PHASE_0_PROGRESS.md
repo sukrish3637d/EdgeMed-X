@@ -13,13 +13,13 @@
 
 | Quantity | Target | Current | % |
 |---|---|---|---|
-| Papers in `papers.csv` | 30–50 | **2** (examples) | 5 % |
-| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=1, segmentation=1, others=0` | — |
+| Papers in `papers.csv` | 30–50 | **7** (2 seed + 5 backbone/SSL) | 20 % |
+| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=2, segmentation=1, transformers=2, ssl=2, gnn=0, xai=0, edge_ai=0, anemia=0` | — |
 | Tumor datasets detailed in `DATASET_SURVEY.md` §A | ≥ 4 | 5 documented (1 ✅ + 4 🟡) | ✅ |
 | Anemia datasets detailed in `DATASET_SURVEY.md` §B | ≥ 2 | 0 detailed (3 stubs) | ❌ open work |
-| Paper-notes in `research-library/*` | ≥ 30 | 0 | 0 % |
+| Paper-notes in `research-library/*` | ≥ 30 | 5 (EffNet, ViT, Swin, SimCLR, MoCo-v2) | 17 % |
 | Sections of `LITERATURE_REVIEW_v1.md` written | ≥ 8 | 0 (only `LITERATURE_REVIEW_OUTLINE.md` exists) | 0 % |
-| BibTeX entries in `references.bib` | ≥ 25 | 0 | 0 % |
+| BibTeX entries in `references.bib` | ≥ 25 | 7 | 28 % |
 | RQ revisions of `PROBLEM_FORMULATION.md` | 1 (v0.1) → 2 (v0.2 at 10 papers) → 3 (at 25 papers) | v0.1 | — |
 
 ---

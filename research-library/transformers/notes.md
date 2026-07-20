@@ -20,6 +20,10 @@
 ## Phase 6 deliverable
 A 3-table comparison: ViT-S/16, Swin-T, DeiT-S on ISIC 2018. Same optimizer, same epochs, same aug.
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled by Phase 0)_
+- [x] ViT paper-note (`iclr_dosovitskiy_2021.md`) — 2026-07-20
+- [x] Swin paper-note (`iccv_liu_2021.md`) — 2026-07-20
+- [ ] DeiT, PVT, ConvNeXt, Khan-survey
+
+**Backbone coverage for RQ1:** ViT ✅, Swin ✅ — 2 of 4 planned.

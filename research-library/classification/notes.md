@@ -25,6 +25,10 @@
 
 In-text numeric `[1]` keyed to a `references.bib` at the repo root (created in Phase 0).
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled in by Phase 0 work)_
+- [x] EfficientNet paper-note (`iccv_tan_2019.md`) — 2026-07-20
+- [ ] ResNet paper-note (csv row exists; .md not yet drafted)
+- [ ] DenseNet, ConvNeXt, ISIC_specific, training_tricks, tips_for_classification
+
+**Backbone coverage for RQ1:** ResNet ✅, EfficientNet ✅ — 2 of 4 planned.

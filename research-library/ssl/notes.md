@@ -29,6 +29,10 @@ SSL pretraining pays off when:
 
 For RTX 4050 + 1-year timeline, **MoCo-v3 with EfficientNet-B0 backbone** is the most defensible SSL recipe; skip MAE unless time allows.
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled by Phase 0)_
+- [x] SimCLR paper-note (`icml_chen_2020.md`) — 2026-07-20
+- [x] MoCo-v2 paper-note (`arxiv_chen_2020_mocov2.md`) — 2026-07-20
+- [ ] MoCo-v3, BYOL, DINO, MAE, medical_ssl
+
+**SSL method coverage for RQ2:** SimCLR ✅, MoCo-v2 ✅ — 2 of 4 planned.

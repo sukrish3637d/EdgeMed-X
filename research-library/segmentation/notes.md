@@ -20,6 +20,10 @@
 4. Oktay 2018 — *Attention U-Net* — learnable attention gates.
 5. Codella et al. 2018 — *ISIC lesion boundary benchmark*.
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled by Phase 0)_
+- [x] U-Net csv row (`papers.csv` paper_id=2) — 2026-07-20
+- [ ] U-Net paper-note (.md) — next batch
+- [ ] DeepLabV3+, UNet++, Attention U-Net, SegFormer, lesion_specific, metrics
+
+**Segmentation coverage for RQ2/Phase 2:** U-Net ✅ (csv only) — 1 of 5 planned.
