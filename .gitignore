@@ -118,3 +118,13 @@ experiments/*/.hydra/
 *.tmp
 *.bak
 *.orig
+
+# ── Cloned third-party source (we keep NOTE.md, never the source) ─────────
+repositories/*-src/
+repositories/*/src/
+repositories/*/vendor/
+repositories/*/.git
+repositories/**/LICENSE
+repositories/**/license
+repositories/**/COPYING
+repositories/**/NOTICE

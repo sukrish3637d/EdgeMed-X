@@ -20,7 +20,7 @@
 | # | Paper / Topic | Repository | ★ | Framework | Dataset | Status | Phase Used | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | He et al. 2016 (ResNet) | https://github.com/pytorch/vision | 83k | PyTorch | ImageNet → ISIC 2018 | planned | 1, 6 | Official torchvision ResNet/EfficientNet/DenseNet. We freeze backbone, fine-tune on ISIC 2018. |
-| 2 | Tan & Le 2019 (EfficientNet) | https://github.com/rwightman/pytorch-image-models (timm) | 33k | PyTorch | ISIC 2018 | planned | 1, 6 | The single most useful repo in ML right now. Treat as our default backbone source. |
+| 2 | Tan & Le 2019 (EfficientNet) | https://github.com/rwightman/pytorch-image-models (timm) | 33k | PyTorch | ISIC 2018 | **installed** | 1, 6 | The single most useful repo in ML right now. Treat as our default backbone source. NOTE.md done. |
 | 3 | He et al. 2019 (ResNeXt, ResNet strikes back) | https://github.com/WZMIAOMIAO/deep-learning-for-image-processing | 22k | PyTorch | ImageNet | planned | 1 | Excellent Chinese-language tutorials with code from-scratch. Useful for learning CNN internals. |
 | 4 | Loshchilov & Hutter (Cosine LR) | https://github.com/ildoonet/cutmix | 0.4k | PyTorch | ISIC 2018 | planned | 1 | Strong augmentation library useful against melanoma class imbalance. |
 | 5 | ISIC 2018 baseline | https://github.com/learning-rookie/ISIC-2018-challenge-baseline | 0.1k | PyTorch | ISIC 2018 | planned | 1 | Direct, simple ISIC-2018 baseline. Good starting reference for our own CNN trainer. |
@@ -30,8 +30,8 @@
 
 | # | Paper / Topic | Repository | ★ | Framework | Dataset | Status | Phase Used | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Ronneberger 2015 (U-Net) | https://github.com/milesial/Pytorch-UNet | 7.5k | PyTorch | ISIC 2018 seg | planned | 2, 9 | Clean U-Net — use as Phase 2 reference. |
-| 8 | Yakubovskiy 2018 (SMP) | https://github.com/qubvel-org/segmentation_models.pytorch | 11k | PyTorch | ISIC 2018 seg | planned | 2 | Best in class — wraps 200+ segmentation architectures. Our default Phase 2 harness. |
+| 7 | Ronneberger 2015 (U-Net) | https://github.com/milesial/Pytorch-UNet | 7.5k | PyTorch | ISIC 2018 seg | **cloned** | 2, 9 | Clean U-Net — use as Phase 2 reference. Cloned to `repositories/unet-src/`. NOTE.md done. |
+| 8 | Yakubovskiy 2018 (SMP) | https://github.com/qubvel-org/segmentation_models.pytorch | 11k | PyTorch | ISIC 2018 seg | **installed** | 2 | Best in class — wraps 200+ segmentation architectures. Our default Phase 2 harness. Pip-installed via `segmentation-models-pytorch`. NOTE.md done. |
 | 9 | Oktay 2018 (Attention U-Net) | https://github.com/rezazad68/Attention-UNet | 0.5k | PyTorch | ISIC 2018 seg | planned | 2 | Vanilla Attention U-Net; one of the baselines we'll compare against Phase 2 SMP runs. |
 | 10 | Zhou 2018 (U-Net++) | https://github.com/MrGiovanni/UNetPlusPlus | 1.2k | PyTorch | ISIC 2018 seg | planned | 2 | Nested skip-connections. Useful contrast with the plain U-Net. |
 | 11 | Chen 2018 (DeepLabV3+) | https://github.com/jfzhuang/DeepLabV3-PyTorch | 0.5k | PyTorch | ISIC 2018 seg | planned | 2 | Gives us a non-UNet family baseline. |
@@ -57,18 +57,18 @@
 
 | # | Paper / Topic | Repository | ★ | Framework | Dataset | Status | Phase Used | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 19 | Chen 2020 (SimCLR) | https://github.com/sthalles/SimCLR | 1.5k | PyTorch | ISIC unlabeled | planned | 5 | Clean PyTorch implementation. |
-| 20 | He 2020 (MoCo v3) | https://github.com/facebookresearch/moco-v3 | 2.7k | PyTorch | ISIC unlabeled | planned | 5 | Highest-quality ViT-based SSL baseline. |
+| 19 | Chen 2020 (SimCLR) | https://github.com/sthalles/SimCLR | 1.5k | PyTorch | ISIC unlabeled | **cloned** | 5 | Clean PyTorch implementation. Cloned to `repositories/simclr-src/`. NOTE.md done. |
+| 20 | He 2020 (MoCo v3) | https://github.com/facebookresearch/moco-v3 | 2.7k | PyTorch | ISIC unlabeled | **cloned** | 5 | Highest-quality ViT-based SSL baseline. Cloned to `repositories/moco-v3-src/`. NOTE.md done. License: research-only. |
 | 21 | Grill 2020 (BYOL) | https://github.com/lucidrains/byol-pytorch | 0.7k | PyTorch | ISIC unlabeled | planned | 5 | Minimal Lucidrains version — easy to read & modify. |
-| 22 | Caron 2021 (DINO/DINOv2) | https://github.com/facebookresearch/dino | 6.5k | PyTorch | ISIC unlabeled | planned | 5 | Best SSL for ViT backbones. Read this carefully. |
+| 22 | Caron 2021 (DINO/DINOv2) | https://github.com/facebookresearch/dino | 6.5k | PyTorch | ISIC unlabeled | **cloned** | 5 | Best SSL for ViT backbones. Read this carefully. Cloned to `repositories/dino-src/`. NOTE pending. |
 
 ## Phase 6 — Vision Transformers
 
 | # | Paper / Topic | Repository | ★ | Framework | Dataset | Status | Phase Used | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 23 | Dosovitskiy 2020 (ViT) | https://github.com/google-research/vision_transformer | 9.7k | TF/PyTorch | ISIC | planned | 6 | Official JAX/Flax; PyTorch port via timm anyway. |
-| 24 | Liu 2021 (Swin) | https://github.com/microsoft/Swin-Transformer | 13k | PyTorch | ISIC | planned | 6 | Official implementation; high quality. |
-| 25 | Touvron 2021 (DeiT) | https://github.com/facebookresearch/deit | 8.7k | PyTorch | ISIC | planned | 6 | Useful comparison vs Swin; data-efficient distillation. |
+| 24 | Liu 2021 (Swin) | https://github.com/microsoft/Swin-Transformer | 13k | PyTorch | ISIC | **cloned** | 6 | Official implementation; high quality. Cloned to `repositories/swin-transformer-src/`. NOTE.md done. |
+| 25 | Touvron 2021 (DeiT) | https://github.com/facebookresearch/deit | 8.7k | PyTorch | ISIC | **cloned** | 6 | Useful comparison vs Swin; data-efficient distillation. Cloned to `repositories/deit-src/`. NOTE.md done. |
 
 ## Phase 7 — Graph Construction
 
@@ -106,9 +106,9 @@
 
 | # | Paper / Topic | Repository | ★ | Framework | Dataset | Status | Phase Used | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 38 | Grad-CAM (Gildenblat 2021) | https://github.com/jacobgil/pytorch-grad-cam | 11.4k | PyTorch | ISIC | planned | 11 | Gold standard Grad-CAM implementation; supports many CAM variants. |
-| 39 | Captum (PyTorch official) | https://github.com/pytorch/captum | 5.6k | PyTorch | ISIC | planned | 11 | Integrated gradients, deepLIFT, LRP — paper-grade attribution suite. |
-| 40 | GNNExplainer (Ying 2019) | https://github.com/RexYing/gnn-model-explainer | 1.7k | PyTorch (PyG) | PyG | planned | 11 | Original GNN attention explanation. Critical for Phase 9 interpretability claims. |
+| 38 | Grad-CAM (Gildenblat 2021) | https://github.com/jacobgil/pytorch-grad-cam | 11.4k | PyTorch | ISIC | **cloned** | 11 | Gold standard Grad-CAM implementation; supports many CAM variants. Cloned to `repositories/pytorch-grad-cam-src/`. NOTE.md done. |
+| 39 | Captum (PyTorch official) | https://github.com/pytorch/captum | 5.6k | PyTorch | ISIC | **cloned** | 11 | Integrated gradients, deepLIFT, LRP — paper-grade attribution suite. Cloned to `repositories/captum-src/`. NOTE pending. |
+| 40 | GNNExplainer (Ying 2019) | https://github.com/RexYing/gnn-model-explainer | 1.7k | PyTorch (PyG) | PyG | planned | 11 | Original GNN attention explanation. Critical for Phase 9 interpretability claims. NOTE.md done. |
 
 ## Phase 12 — Uncertainty & OOD
 
@@ -161,6 +161,17 @@
 - **Total repos indexed:** 54
 - **Target range (from `phase_-1.md`):** 20–40 collected, 10–15 reproduced
 - **Status legend:** `planned → cloned → installed → reproduced → integrated`
+
+### Snapshot — 2026-07-20
+
+| Status | Count | Repos |
+|--------|------:|-------|
+| installed (pip) | 3 | timm (#2), smp (#8), albumentations (#52 in pipeline) |
+| cloned (shallow) | 8 | Pytorch-UNet (#7), SimCLR (#19), MoCo v3 (#20), DINO (#22), Swin (#24), DeiT (#25), grad-cam (#38), captum (#39) |
+| planned (NOTEs done) | 5 | PyG (#30), albumentations (#52), PyG examples (#32), … (see individual rows) |
+| planned (no NOTE yet) | 38 | rest of the 54-repo list |
+
+> The cloned source code lives in `repositories/<repo>-src/` and is `.gitignore`-d. Only the human-written `NOTE.md` is committed per repo folder.
 
 ## Refresh procedure (every 4 weeks)
 
