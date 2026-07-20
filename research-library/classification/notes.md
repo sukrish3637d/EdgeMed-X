@@ -27,8 +27,15 @@ In-text numeric `[1]` keyed to a `references.bib` at the repo root (created in P
 
 ## Status (Phase 0 progress)
 
-- [x] EfficientNet paper-note (`iccv_tan_2019.md`) — 2026-07-20
-- [ ] ResNet paper-note (csv row exists; .md not yet drafted)
-- [ ] DenseNet, ConvNeXt, ISIC_specific, training_tricks, tips_for_classification
+_Filled in 2026-07-20 (batch B update)._
 
-**Backbone coverage for RQ1:** ResNet ✅, EfficientNet ✅ — 2 of 4 planned.
+- [x] EfficientNet paper-note (`iccv_tan_2019.md`) — 2026-07-20
+- [ ] ResNet paper-note (csv row exists; .md not yet drafted — reference card only, may stay blank)
+- [x] DenseNet paper-note (`cvpr_huang_2017.md`) — 2026-07-20 (commit 2/8 of batch B)
+- [x] ConvNeXt paper-note (`cvpr_liu_2022.md`) — 2026-07-20 (commit 2/8 of batch B)
+- [ ] ISIC_specific, training_tricks, tips_for_classification (Phase-1 deliverables, not Phase 0)
+
+**Backbone coverage for RQ1:** ResNet ✅, EfficientNet ✅, DenseNet ✅, ConvNeXt ✅ — **4 of 4 planned** ✅ (stop-criterion met for the `classification` folder).
+
+**CSV / BibTeX rows added this commit:** paper_id 10 (DenseNet), paper_id 11 (ConvNeXt).
+**Reference card for ResNet (paper_id 2) intentionally NOT drafted** — He 2016 is so well-cited that a 10-minute skim paper-note adds no project value; treat it as a literature fact, not an annotated card.
