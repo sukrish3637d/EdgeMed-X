@@ -13,14 +13,14 @@
 
 | Quantity | Target | Current | % |
 |---|---|---|---|
-| Papers in `papers.csv` | 30–50 | **7** (2 seed + 5 backbone/SSL) | 20 % |
-| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=2, segmentation=1, transformers=2, ssl=2, gnn=0, xai=0, edge_ai=0, anemia=0` | — |
+| Papers in `papers.csv` | 30–50 | **21** (2 seed + 19 across commits 1–7) | 70 % |
+| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=4, transformers=4, segmentation=3, ssl=4, anemia=2, xai=2, gnn=2, edge_ai=0` | ✅ all RQ-relevant tracks ≥2 |
 | Tumor datasets detailed in `DATASET_SURVEY.md` §A | ≥ 4 | 5 documented (1 ✅ + 4 🟡) | ✅ |
-| Anemia datasets detailed in `DATASET_SURVEY.md` §B | ≥ 2 | 0 detailed (3 stubs) | ❌ open work |
-| Paper-notes in `research-library/*` | ≥ 30 | 5 (EffNet, ViT, Swin, SimCLR, MoCo-v2) | 17 % |
-| Sections of `LITERATURE_REVIEW_v1.md` written | ≥ 8 | 0 (only `LITERATURE_REVIEW_OUTLINE.md` exists) | 0 % |
-| BibTeX entries in `references.bib` | ≥ 25 | 7 | 28 % |
-| RQ revisions of `PROBLEM_FORMULATION.md` | 1 (v0.1) → 2 (v0.2 at 10 papers) → 3 (at 25 papers) | v0.1 | — |
+| Anemia datasets detailed in `DATASET_SURVEY.md` §B | ≥ 2 | 2 detailed (CP-AnemiC ✅, AneRBC ✅) | ✅ M4 unblocked |
+| Paper-notes in `research-library/*` | ≥ 30 | 19 across 7 tracks (EffNet, ViT, Swin, SimCLR, MoCo-v2, CP-AnemiC, AneRBC, DenseNet, ConvNeXt, DeiT, PVT, BYOL, MAE, UNet++, DeepLabV3+, Grad-CAM, Grad-CAM++, GCN, GAT) | 63 % |
+| Sections of `LITERATURE_REVIEW_v1.md` written | ≥ 8 | 0 (only `LITERATURE_REVIEW_OUTLINE.md` exists) | 0 % — pending M3 |
+| BibTeX entries in `references.bib` | ≥ 25 | 21 (2 corrupted by U+000B on line 238, see "Known issues" §) | 84 % |
+| RQ revisions of `PROBLEM_FORMULATION.md` | 1 (v0.1) → 2 (v0.2 at 10 papers) → 3 (at 25 papers) | v0.1 → **v0.2 this commit** (M1 ≥10 papers crossed) | ✅ |
 
 ---
 
@@ -45,11 +45,21 @@
 ---
 
 ## Open risks / blockers
-- **Anemia dataset gap (highest priority).** All three B1–B3 entries in `DATASET_SURVEY.md` are stubs. Without a named public anemia set, RQ1(/B) cannot move past Phase 1.
-  - *Mitigation:* first reads this week must include the PubMed query `"conjunctiva" "anemia" "deep learning"` + the Google Scholar query `"conjunctiva pallor" machine learning`. Pin the first named dataset we hit.
+- **Anemia dataset gap (partially closed 2026-07-21).** B1 (CP-AnemiC) ✅ and B2 (AneRBC) ✅ are now documented in `papers.csv` rows P08 + P09 and in two paper-notes under `research-library/anemia/`. B3 (RBC-image smartphone-acquired set, if it exists) is still a stub. The dataset-survey file `docs/phase_0/DATASET_SURVEY.md` has not been created yet — the `papers.csv` rows + paper-notes are standing in for it. RQ1(/B) is no longer fully blocked but still needs 2 more anemia papers to cross M4.
+  - *Mitigation:* in Commit 9 add 2 anemia papers covering palette-extraction / ocular-image-processing baselines (e.g. `appiahene2022conj`, plus one nail-bed or palpebral non-CP-AnemiC paper), then create `DATASET_SURVEY.md` retroactively as a thin pointer page to those rows.
 
 ## Things deliberately *not* done in Phase 0
 - No model code (lives in Phase 1).
 - No training-run launches (lives in Phase 1).
 - No dataset downloads (lives in Phase 1).
 - The phase-0 tag (`phase-0-complete`) is **not** cut today — only `phase-0-scaffold` will be tagged from this commit.
+
+---
+
+## Known issues / deferred items
+- **`docs/phase_0/references.bib` is corrupted on line 238** with two stray U+000B (vertical-tab) bytes. The file is still readable as plain text but most BibTeX parsers will reject those two entries (`kipf2017gcn`, `velickovic2018gat`). Restoration is parked as a separate, single-purpose commit so this doc refresh stays narrow. Tracked in `scripts/fix_bib_gnn.py` (currently untracked).
+- **`scripts/append_references_bib_gnn.py` was authored before the bib-encoding bug surfaced.** Once the bib is restored, the script should be patched to write UTF-8 explicitly and re-invoked so any future paper-notes also land clean. New scripts authored under `scripts/` (created 2026-07-21 onwards) must write UTF-8 from day one.
+- **Edge-AI / TFLite-deployment papers not yet in `papers.csv`.** RQ4 sweep needs ≥ 2 such reads before M5. Candidate searches: `"TFLite" "INT8 quantization" "medical imaging"` and `"EfficientNet-B0" "edge deployment" "FP16"`.
+- **`research-library/anemia/notes.md` still lists B2 / B3 stubs (no CP-AnemiC + AneRBC update yet).** Low-priority; the M4 evidence is in `papers.csv` rows P08 + P09 and in the two paper-notes themselves. Will roll that status update into Commit 9 (anemia follow-up: palette extraction papers).
+- **`docs/phase_0/DATASET_SURVEY.md` does not exist** despite being referenced here, in `PROBLEM_FORMULATION.md`, and in `RESEARCH_SPREADSHEET.md`. The `papers.csv` + paper-notes are functionally standing in for it. Create it as a thin pointer-page in Commit 9 alongside the 2 new anemia papers.
+- **Anemia papers count is 2 vs. M4 threshold of 4.** Need 2 more by Commit 9. Candidate searches: `appiahene anemia conjunctiva app` (author self-cites), `palpebral conjunctiva CNN pediatric`, `nail-bed anemia smartphone`.

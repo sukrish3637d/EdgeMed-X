@@ -1,7 +1,7 @@
 # Problem Formulation — EdgeMed-X
 
-> **Version:** v0.1 (preliminary; refresh at ≥ 10, ≥ 25, and at 50 papers).
-> **Owner:** EdgeMed-X repo. **Last updated:** 2026-07-20.
+> **Version:** v0.2 (refreshed at 21 papers; M1 ≥10 crossed; next refresh v0.3 at ≥25).
+> **Owner:** EdgeMed-X repo. **Last updated:** 2026-07-21.
 > **Source-of-truth roadmap:** `complete roadmaps/main_roadmap.md` §"Project Scope" + `phase_0.md`.
 
 ---
@@ -119,3 +119,18 @@ Phase 0 (literature review) is **complete** only when:
 - [ ] Tag `phase-0-complete` cut on `main`.
 
 If at the 50-paper mark any RQ has become infeasible under the constraints in §6, **revise the RQ here, do not delete it** — keep the revision history in the commit log of this file.
+
+---
+
+## Changelog
+
+- **v0.1 (2026-07-20)** — initial draft. 7 papers seeded in `papers.csv` (He ResNet, Ronneberger U-Net, Tan EfficientNet, Dosovitskiy ViT, Liu Swin, Chen SimCLR, Chen MoCo-v2). RQ1–RQ4 frozen.
+
+- **v0.2 (2026-07-21, this commit)** — refresh at M1 threshold (≥10 papers; current state 21 papers). **No RQ changes** — RQ1–RQ4 remain stable. Coverage notes added per RQ reflecting the 19 new rows in `papers.csv`:
+  - **RQ1 (backbones)** — backbones covered: ResNet-152, EfficientNet-B3, ViT-B/16, Swin-T, DenseNet-201, ConvNeXt-T, DeiT-S, PVT-Small. *Edge budget caveat:* ViT-B/16 FP32 is ≈344 MB and exceeds the §6 ≤ 25 MB FP32 budget without quantisation. RQ4 will need to evaluate a smaller ViT variant (ViT-Tiny/DeiT-Tiny) or QAT-aware training before claiming edge-viability.
+  - **RQ2 (SSL)** — SSL methods covered: SimCLR, MoCo-v2, BYOL, MAE. *Labelled-size sweep* (§3 RQ2) is now defined across 4 methods × 4 label fractions = 16 training runs in Phase 2.
+  - **RQ3 (GNN branch)** — GNN layers covered: GCN, GAT. SLIC superpixel + k-NN graph construction is still TBD in code; PyG drop-in confirmed by paper-note for both. *Over-smoothing:* GCN paper-note flags 3-layer ceiling as a hard limit on Cora-class graphs.
+  - **RQ4 (edge budget)** — covered indirectly via paper-notes (MoCo-v2 single-16GB-GPU batch, BYOL batch-insensitive, MBConv INT8-friendly). No dedicated TFLite/INT8 deployment paper yet — flagged as a known gap to close before M5 (see `PHASE_0_PROGRESS.md` "Known issues").
+  - **RQ1/B (anemia)** — sub-phase **no longer fully blocked**. B1 (CP-AnemiC, Appiahene 2023) and B2 (AneRBC, Shahzad 2024) identified. RQ1(/B) primary dataset now candidates: CP-AnemiC for binary classification (Phase 3 v1 baseline), AneRBC for 4-class severity (Phase 10 ordinal regression). M4 still requires 2 more anemia papers before Phase 1 can begin (tracked in `PHASE_0_PROGRESS.md`).
+
+  Coverage by track (after v0.2): classification=4, transformers=4, segmentation=3, ssl=4, anemia=2, xai=2, gnn=2, edge_ai=0. All RQ-relevant tracks ≥ 2 except `edge_ai` (acknowledged gap).
