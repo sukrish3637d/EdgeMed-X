@@ -21,6 +21,10 @@
 - Look for: GCN-LSTM, Graph-Conv-LSTM, ASTGNN.
 - Most medical papers stop at GAT — leaving us room.
 
-## Status
+## Status (Phase 0 progress)
 
-_(filled by Phase 0)_
+- [x] GCN paper-note (`iclr_kipf_2017.md`) — 2026-07-20
+- [x] GAT paper-note (`iclr_velickovic_2018.md`) — 2026-07-20
+- [ ] GraphSAGE, GIN, GNNExplainer, Wu 2021 oversmoothing paper-notes
+
+**GNN coverage for RQ2/Phase 8:** GCN ✅ (transductive baseline), GAT ✅ (inductive + attention primary) — **2 of 6 planned**. The two foundational conv layers needed for the Phase 8 baseline and the Phase 9 hybrid are now covered; the remaining four (SAGE, GIN, GNNExplainer, oversmoothing) feed Phase 11 XAI and are non-blocking.
