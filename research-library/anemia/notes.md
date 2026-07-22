@@ -29,3 +29,11 @@
 - 2 paper-notes added: `research-library/anemia/medntd_appiahene_2023.md`, `research-library/anemia/database_shahzad_2024.md`.
 - Phase 3 (model) work now unblocked.
 - Open: still need ≥ 1 more anemia paper-note (target 3+) before literature review starts.
+
+**2026-07-22 — Anemia paper pool widened (now 4 paper-notes).**
+
+- 2 follow-up paper-notes added: `research-library/anemia/natbiomedeng_mitani_2020.md` (retinal fundus DL — Nat Biomed Eng), `research-library/anemia/ieeemeas_dimauro_2018.md` (sclera colourimetry + classical ML — IEEE MeMeA).
+- These extend the modality sweep beyond conjunctiva (B1) and RBC (B2) into **retinal** and **sclera** — useful as comparator + classical baseline for Phase 3.
+- `docs/phase_0/papers.csv` now has 23 rows; `references.bib` has 23 entries.
+- Anemia literature gate (≥ 3 paper-notes) is now comfortably met; ready to start drafting the literature-review outline.
+- Open: still need at least one paper-note on the **smartphone deployment / Flutter edge path** to make the anemia story complete through Phase 15.

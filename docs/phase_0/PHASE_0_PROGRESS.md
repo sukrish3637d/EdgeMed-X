@@ -13,13 +13,13 @@
 
 | Quantity | Target | Current | % |
 |---|---|---|---|
-| Papers in `papers.csv` | 30–50 | **21** (2 seed + 19 across commits 1–7) | 70 % |
-| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=4, transformers=4, segmentation=3, ssl=4, anemia=2, xai=2, gnn=2, edge_ai=0` | ✅ all RQ-relevant tracks ≥2 |
+| Papers in `papers.csv` | 30–50 | **23** (2 seed + 21 across commits 1–9; +2 Mitani 2020 retinal + Dimauro 2018 sclera in commit 9) | 77 % |
+| Per-topic coverage (see distribution target in `RESEARCH_SPREADSHEET.md`) | matches 4–6–10 schema | `classification=4, transformers=4, segmentation=3, ssl=4, anemia=4, xai=2, gnn=2, edge_ai=0` | ✅ all RQ-relevant tracks ≥2; anemia ≥4 (M4 MET) |
 | Tumor datasets detailed in `DATASET_SURVEY.md` §A | ≥ 4 | 5 documented (1 ✅ + 4 🟡) | ✅ |
-| Anemia datasets detailed in `DATASET_SURVEY.md` §B | ≥ 2 | 2 detailed (CP-AnemiC ✅, AneRBC ✅) | ✅ M4 unblocked |
-| Paper-notes in `research-library/*` | ≥ 30 | 19 across 7 tracks (EffNet, ViT, Swin, SimCLR, MoCo-v2, CP-AnemiC, AneRBC, DenseNet, ConvNeXt, DeiT, PVT, BYOL, MAE, UNet++, DeepLabV3+, Grad-CAM, Grad-CAM++, GCN, GAT) | 63 % |
+| Anemia datasets detailed in `DATASET_SURVEY.md` §B | ≥ 2 | 3 detailed (B1 CP-AnemiC ✅, B2 AneRBC 🟡, B3 Yakimov fingernail-Hb 🟡) | ✅ M4 MET |
+| Paper-notes in `research-library/*` | ≥ 30 | 21 across 7 tracks (19 prior + Mitani 2020 retinal + Dimauro 2018 sclera) | 70 % |
 | Sections of `LITERATURE_REVIEW_v1.md` written | ≥ 8 | 0 (only `LITERATURE_REVIEW_OUTLINE.md` exists) | 0 % — pending M3 |
-| BibTeX entries in `references.bib` | ≥ 25 | 21 (2 corrupted by U+000B on line 238, see "Known issues" §) | 84 % |
+| BibTeX entries in `references.bib` | ≥ 25 | 23 (line-238 U+000B corruption fixed in `3f93607`; see "Known issues" §) | 92 % |
 | RQ revisions of `PROBLEM_FORMULATION.md` | 1 (v0.1) → 2 (v0.2 at 10 papers) → 3 (at 25 papers) | v0.1 → **v0.2 this commit** (M1 ≥10 papers crossed) | ✅ |
 
 ---

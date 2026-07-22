@@ -29,6 +29,8 @@ Live inventory of every dataset touched or considered in Phase 0+. Update after 
 | B3 | Human Skin & Fingernails (Yakimov et al.) | 2024 | Regression (Hb g/dL) from fingernail photos | ~300 imgs | ✅ | Nature Scientific Data (open) | 🟡 secondary | — | Smaller than B1; paired Hb labels (g/dL) — useful as a **regression** benchmark to complement B1's binary task. **DOI 10.1038/s41597-024-03895-9**. Landing page: <https://www.nature.com/articles/s41597-024-03895-9>. |
 
 > **B1 is now pinned (2026-07-20).** B2 and B3 added as secondary; both verified via Bohrium queries and URL-checked manually. Next: extend the table with camera model, lighting protocol, label procedure, and ethics/IRB columns once the actual dataset cards are opened in Phase 3.
+>
+> Companion literature (added 2026-07-22): P22 Mitani 2020 retinal (`research-library/anemia/natbiomedeng_mitani_2020.md`, Nat Biomed Eng) — retinal comparator / Hb-regression ceiling for B3; P23 Dimauro 2018 sclera (`research-library/anemia/ieeemeas_dimauro_2018.md`, IEEE MeMeA) — sclera classical-ML baseline anchoring the colour-proxy idea behind B1 conjunctiva pallor.
 
 ## C. Auxiliary / graph & SSL datasets
 
