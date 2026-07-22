@@ -37,3 +37,13 @@
 - `docs/phase_0/papers.csv` now has 23 rows; `references.bib` has 23 entries.
 - Anemia literature gate (≥ 3 paper-notes) is now comfortably met; ready to start drafting the literature-review outline.
 - Open: still need at least one paper-note on the **smartphone deployment / Flutter edge path** to make the anemia story complete through Phase 15.
+
+**2026-07-22 (later same day) — Smartphone edge path now covered (5 paper-notes total).**
+
+- 1 follow-up paper-note added: `research-library/anemia/biomedopt_mannino_2018.md` (P25) — Mannino et al. 2018, *Biomedical Optics Express*, DOI 10.1364/BOE.9.001164. Smartphone app for point-of-care Hb determination from ~30 s of fingernail-bed video; Hb MAE ≈ 0.9–1.2 g/dL on ≈ 100 adult patients. PPG + skin-colour classical pipeline. Provides:
+  - a **Phase 3 classical baseline** alongside Dimauro 2018 (P23) sclera-colorimetry (the floor our DL model must beat);
+  - a **Phase 15 Flutter-app UX template** (rear camera + ROI guide + countdown) for the conjunctiva capture flow;
+  - a **Phase 14 PPG-preprocessing** module that quantises well at low precision.
+- `docs/phase_0/papers.csv` now has 25 rows; `references.bib` has 25 entries.
+- Anemia literature gate (≥ 3) and modality-sweep gate (conjunctiva + retinal + sclera + smartphone-PPG = 4 modalities) are both **MET**.
+- Open: nothing anemia-blocking. The literature-review outline (planned for Step 4) will use these 5 paper-notes as the anemia sub-section.
