@@ -45,8 +45,8 @@
 ---
 
 ## Open risks / blockers
-- **Anemia dataset gap (partially closed 2026-07-21).** B1 (CP-AnemiC) ✅ and B2 (AneRBC) ✅ are now documented in `papers.csv` rows P08 + P09 and in two paper-notes under `research-library/anemia/`. B3 (RBC-image smartphone-acquired set, if it exists) is still a stub. The dataset-survey file `docs/phase_0/DATASET_SURVEY.md` has not been created yet — the `papers.csv` rows + paper-notes are standing in for it. RQ1(/B) is no longer fully blocked but still needs 2 more anemia papers to cross M4.
-  - *Mitigation:* in Commit 9 add 2 anemia papers covering palette-extraction / ocular-image-processing baselines (e.g. `appiahene2022conj`, plus one nail-bed or palpebral non-CP-AnemiC paper), then create `DATASET_SURVEY.md` retroactively as a thin pointer page to those rows.
+- **Anemia dataset gap (closed 2026-07-21 in Commit 9, `220711d`).** B1 (CP-AnemiC) ✅, B2 (AneRBC) 🟡, and B3 (Yakimov fingernail-Hb) 🟡 are now documented in `papers.csv` rows P08 + P09 + P22 + P23 and in four paper-notes under `research-library/anemia/`. `docs/phase_0/DATASET_SURVEY.md` was created in Commit 9 as a thin pointer page (§A tumor: 1 ✅ + 4 🟡, §B anemia: 1 ✅ + 2 🟡). M4 (≥4 anemia papers + B1 dataset identified) is **MET**.
+  - *Future mitigation (no longer urgent):* if B2/B3 are needed as loadable datasets later, audit licensing + access URLs in Phase 1 setup.
 
 ## Things deliberately *not* done in Phase 0
 - No model code (lives in Phase 1).
@@ -57,9 +57,19 @@
 ---
 
 ## Known issues / deferred items
-- **`docs/phase_0/references.bib` is corrupted on line 238** with two stray U+000B (vertical-tab) bytes. The file is still readable as plain text but most BibTeX parsers will reject those two entries (`kipf2017gcn`, `velickovic2018gat`). Restoration is parked as a separate, single-purpose commit so this doc refresh stays narrow. Tracked in `scripts/fix_bib_gnn.py` (currently untracked).
-- **`scripts/append_references_bib_gnn.py` was authored before the bib-encoding bug surfaced.** Once the bib is restored, the script should be patched to write UTF-8 explicitly and re-invoked so any future paper-notes also land clean. New scripts authored under `scripts/` (created 2026-07-21 onwards) must write UTF-8 from day one.
-- **Edge-AI / TFLite-deployment papers not yet in `papers.csv`.** RQ4 sweep needs ≥ 2 such reads before M5. Candidate searches: `"TFLite" "INT8 quantization" "medical imaging"` and `"EfficientNet-B0" "edge deployment" "FP16"`.
-- **`research-library/anemia/notes.md` still lists B2 / B3 stubs (no CP-AnemiC + AneRBC update yet).** Low-priority; the M4 evidence is in `papers.csv` rows P08 + P09 and in the two paper-notes themselves. Will roll that status update into Commit 9 (anemia follow-up: palette extraction papers).
-- **`docs/phase_0/DATASET_SURVEY.md` does not exist** despite being referenced here, in `PROBLEM_FORMULATION.md`, and in `RESEARCH_SPREADSHEET.md`. The `papers.csv` + paper-notes are functionally standing in for it. Create it as a thin pointer-page in Commit 9 alongside the 2 new anemia papers.
-- **Anemia papers count is 2 vs. M4 threshold of 4.** Need 2 more by Commit 9. Candidate searches: `appiahene anemia conjunctiva app` (author self-cites), `palpebral conjunctiva CNN pediatric`, `nail-bed anemia smartphone`.
+
+### Closed in Commits 9–10 (2026-07-21) ✅
+- ✅ **`docs/phase_0/references.bib` U+000B corruption** — repaired in `3f93607` (Commit 10). `kipf2017gcn` and `velickovic2018gat` are now readable by BibTeX parsers.
+- ✅ **`scripts/append_references_bib_gnn.py` encoding** — patched in `3f93607` to write UTF-8 explicitly. All newer scripts (`append_*_anemia.py`, `append_*_xai.py`, `append_*_seg.py`) have been UTF-8-safe from day one.
+- ✅ **`research-library/anemia/notes.md` B2 / B3 stub status** — refreshed in `220711d` (Commit 9). CP-AnemiC ✅, AneRBC 🟡, Yakimov fingernail-Hb 🟡 are now annotated with paper-pointer lines.
+- ✅ **`docs/phase_0/DATASET_SURVEY.md` does not exist** — created in `220711d` (Commit 9) as a thin pointer page. §A (tumor: 1 ✅ + 4 🟡) and §B (anemia: 1 ✅ + 2 🟡) populated.
+- ✅ **Anemia papers count is 2 vs. M4 threshold of 4** — reached **4** in `220711d` (Commit 9). M4 now MET.
+
+### Closed in Commit 11 (this commit) ✅
+- ✅ **`?? CON` Windows reserved-name noise in `git status`** — added a Windows-reserved-names block (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`) to `.gitignore`. Stray `CON` at repo root also deleted via `cmd /c "del \\?\d:\projects\EdgeMed-X\CON"`.
+
+### Open (deferred to later in Phase 0)
+- ⏳ **Edge-AI / TFLite-deployment papers not yet in `papers.csv`.** RQ4 sweep needs ≥ 2 such reads before M5. Candidate searches: `"TFLite" "INT8 quantization" "medical imaging"` and `"EfficientNet-B0" "edge deployment" "FP16"`.
+
+### Commit-numbering note (reviewer hint)
+- **Commit 9 (`220711d`) was pushed *after* Commit 10 (`3f93607`).** This is intentional: Commit 10 was a mid-stream hotfix to repair the `references.bib` U+000B corruption (and add 2 GNN entries) that surfaced while preparing Commit 9. Commit 9 then landed cleanly once the bib was healthy. Both commits are independent and self-contained; the GitHub-pushed order matches the logical order (8 → 10 → 9).

@@ -129,3 +129,32 @@ repositories/**/LICENSE
 repositories/**/license
 repositories/**/COPYING
 repositories/**/NOTICE
+
+# ── Windows reserved device names ──────────────────────────────────────────
+# These names cannot be created as files on Windows in most contexts,
+# but git's indexer on Windows can still pick them up as untracked entries
+# (e.g. when tooling or shells dump 'CON' from a redirect or accidental touch).
+# Block them explicitly by exact filename to silence `git status` noise.
+# Reference: https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
+CON
+PRN
+AUX
+NUL
+COM1
+COM2
+COM3
+COM4
+COM5
+COM6
+COM7
+COM8
+COM9
+LPT1
+LPT2
+LPT3
+LPT4
+LPT5
+LPT6
+LPT7
+LPT8
+LPT9
