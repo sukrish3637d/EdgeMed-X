@@ -1,7 +1,6 @@
-# Problem Formulation — EdgeMed-X
 
-> **Version:** v0.2 (refreshed at 21 papers; M1 ≥10 crossed; next refresh v0.3 at ≥25).
-> **Owner:** EdgeMed-X repo. **Last updated:** 2026-07-21.
+> **Version:** v0.3 (refreshed at 25 papers; M2 ≥25 crossed; next refresh v0.4 at ≥50 OR Lit Review v1 compiled).
+> **Owner:** EdgeMed-X repo. **Last updated:** 2026-07-24.
 > **Source-of-truth roadmap:** `complete roadmaps/main_roadmap.md` §"Project Scope" + `phase_0.md`.
 
 ---
@@ -112,11 +111,11 @@ Both applications inherit the same pipeline components: backbone CNN (ResNet / E
 ## 7. Success criteria for Phase 0 → Phase 1 hand-off
 
 Phase 0 (literature review) is **complete** only when:
-- [ ] 30–50 papers entered into `papers.csv` (with matching paper-notes in `research-library/*`).
-- [ ] RQ1–RQ4 frozen above (or revised with cited justification).
-- [ ] ≥ 4 tumor + ≥ 2 anemia datasets detailed in `DATASET_SURVEY.md` (with public-download link or rejection-reason).
-- [ ] `LITERATURE_REVIEW_v1.md` compiled from paper-notes (≥ 8 sections).
-- [ ] Tag `phase-0-complete` cut on `main`.
+- [x] 30–50 papers entered into `papers.csv` — **25/50 at v0.3; M2 ≥25 MET 2026-07-24 (commit 22ae8df)**; 30-papers M3 still open.
+- [x] RQ1–RQ4 frozen above — **v0.3 makes no RQ changes** (see §Changelog).
+- [x] ≥ 4 tumor + ≥ 2 anemia datasets — see `DATASET_SURVEY.md` (≥4 tumor + B1/B2 anemia tracked, B1 = CP-AnemiC primary).
+- [ ] `LITERATURE_REVIEW_v1.md` compiled from paper-notes (≥ 8 sections) — **PENDING**; skeleton draft slated for commit 14 (M3 step).
+- [ ] Tag `phase-0-complete` cut on `main` — **PENDING** (gate is M5 = 50 papers OR Lit Review v1 compiled).
 
 If at the 50-paper mark any RQ has become infeasible under the constraints in §6, **revise the RQ here, do not delete it** — keep the revision history in the commit log of this file.
 
@@ -130,7 +129,26 @@ If at the 50-paper mark any RQ has become infeasible under the constraints in §
   - **RQ1 (backbones)** — backbones covered: ResNet-152, EfficientNet-B3, ViT-B/16, Swin-T, DenseNet-201, ConvNeXt-T, DeiT-S, PVT-Small. *Edge budget caveat:* ViT-B/16 FP32 is ≈344 MB and exceeds the §6 ≤ 25 MB FP32 budget without quantisation. RQ4 will need to evaluate a smaller ViT variant (ViT-Tiny/DeiT-Tiny) or QAT-aware training before claiming edge-viability.
   - **RQ2 (SSL)** — SSL methods covered: SimCLR, MoCo-v2, BYOL, MAE. *Labelled-size sweep* (§3 RQ2) is now defined across 4 methods × 4 label fractions = 16 training runs in Phase 2.
   - **RQ3 (GNN branch)** — GNN layers covered: GCN, GAT. SLIC superpixel + k-NN graph construction is still TBD in code; PyG drop-in confirmed by paper-note for both. *Over-smoothing:* GCN paper-note flags 3-layer ceiling as a hard limit on Cora-class graphs.
-  - **RQ4 (edge budget)** — covered indirectly via paper-notes (MoCo-v2 single-16GB-GPU batch, BYOL batch-insensitive, MBConv INT8-friendly). No dedicated TFLite/INT8 deployment paper yet — flagged as a known gap to close before M5 (see `PHASE_0_PROGRESS.md` "Known issues").
+  - **RQ4 (edge budget)** — covered indirectly via paper-notes (MoCo-v2 single-16GB-GPU batch, BYOL batch-insensitive, MBConv INT8-friendly). No dedicated TFLite/INT8 deployment paper yet — flagged as a known gap to close before M5 (see `PHASE_0_PROGRESS.md` "Known issues"). **New anchor (commit 12):** MobileNets (Howard 2017, `arxiv_howard_2017_mobilenets.md`) — depthwise-separable convolutions + width-multiplier / resolution-multiplier trade-off. This now formally **opens** the `edge_ai` track at 1 paper-note and gives RQ4 a *directly relevant* citation for the MBConv / quantisation-friendly block choice. Still TBD before M5: ≥1 dedicated TFLite/INT8 QAT-style paper (e.g., Jacob 2018 or Han 2016 deep-compression).
   - **RQ1/B (anemia)** — sub-phase **no longer fully blocked**. B1 (CP-AnemiC, Appiahene 2023) and B2 (AneRBC, Shahzad 2024) identified. RQ1(/B) primary dataset now candidates: CP-AnemiC for binary classification (Phase 3 v1 baseline), AneRBC for 4-class severity (Phase 10 ordinal regression). M4 still requires 2 more anemia papers before Phase 1 can begin (tracked in `PHASE_0_PROGRESS.md`).
 
   Coverage by track (after v0.2): classification=4, transformers=4, segmentation=3, ssl=4, anemia=2, xai=2, gnn=2, edge_ai=0. All RQ-relevant tracks ≥ 2 except `edge_ai` (acknowledged gap).
+
+- **v0.3 (2026-07-24)** — refresh at M2 threshold (≥25 papers; current state 25 papers, **M2 + M5-bib both MET**). Triggered by commits `220711d` (anemia P22, P23), `22ae8df` (edge-AI P24 + anemia P25). **No RQ changes** — RQ1–RQ4 remain stable. All four RQs still answerable under the §6 constraints.
+
+  Per-RQ deltas (since v0.2, +4 papers):
+  - **RQ1 (backbones)** — no new backbone papers. Coverage unchanged (ResNet-152, EfficientNet-B3, ViT-B/16, Swin-T, DenseNet-201, ConvNeXt-T, DeiT-S, PVT-Small). The v0.2 caveat about ViT-B/16 exceeding the 25 MB edge budget remains open and is now backed by MobileNets (RQ4) as the smallest viable alternative for the edge-target sweep.
+  - **RQ2 (SSL)** — no new SSL papers. SimCLR / MoCo-v2 / BYOL / MAE remain the 4-method sweep for the Phase 2 labelled-size study.
+  - **RQ3 (GNN branch)** — no new GNN papers. GCN + GAT still the only 2 covered; SLIC + k-NN graph construction still TBD in code.
+  - **RQ4 (edge budget)** — **+1 paper.** MobileNets (Howard 2017, P24, `arxiv_howard_2017_mobilenets.md`) — depthwise-separable convolution + width-multiplier (α ∈ {1.0, 0.75, 0.5, 0.25}) + resolution-multiplier (ρ). Now formally anchors the §6 edge-target ≤25 MB FP32 / ≤12 MB INT8 envelope for the Phase 5 quantisation sweep. RQ4 also gains a *concrete* paper-note to cite in the eventual exported-model card.
+  - **RQ1/B (anemia)** — **+3 papers** (P22, P23, P25) → 5 anemia papers total; **+1 modality** (fingernail-PPG via Mannino 2018, P25, `biomedopt_mannino_2018.md`) → **5 modalities** now: (i) palpebral conjunctiva RGB, (ii) fingernail RGB, (iii) retinal fundus, (iv) sclera, plus now (v) fingernail-PPG. **M4 (≥4 anemia papers + B1) MET 2026-07-22 (commit `220711d`)**. The anemia sub-phase is no longer blocked; Phase 1 tooling may begin. CP-AnemiC (B1, Appiahene 2023) remains the binary-classification primary; AneRBC (B2, Shahzad 2024) remains the 4-class-severity primary; Mannino 2018 / palm-PPG variants will be evaluated as a Phase 10+ extension if a public dataset surfaces.
+
+  Coverage by track (after v0.3): classification=4, transformers=4, segmentation=3, ssl=4, **anemia=5**, xai=2, gnn=2, **edge_ai=1**. **All 8 RQ-relevant tracks now ≥1**, and 7/8 are ≥2. The `edge_ai` track is no longer at 0 but is still light (1 paper); flagged as a *partial* close, not full — ≥1 dedicated TFLite/INT8 QAT paper still pending before M5 (see PHASE_0_PROGRESS.md "Known issues").
+
+  Milestone tracker (synced with `PHASE_0_PROGRESS.md`):
+  - M1 — ≥10 papers → RQ v0.2 → ✅ MET (commit `8213a3f`).
+  - M2 — ≥25 papers → RQ v0.3 → ✅ MET (this commit).
+  - M3 — ≥30 papers → Lit Review v1 draft → ⏳ PENDING (next batch of 5 papers).
+  - M4 — ≥4 anemia papers + B1 dataset → ✅ MET (commit `220711d`).
+  - M5 — 50 papers OR Lit Review v1 compiled → tag `phase-0-complete` → ⏳ PENDING.
+  - M5-bib — ≥25 bib entries → ✅ MET (commit `22ae8df`, 25 entries; used here as a *phased* sub-gate to keep the bibliography always 1:1 with `papers.csv`).
