@@ -1,0 +1,35 @@
+"""Append rows 26-32 (7 papers: edge_ai x2 + gnn x2 + xai x1 + ssl x2) for commit 13."""
+from pathlib import Path
+
+p = Path("docs/phase_0/papers.csv")
+rows = [
+    # 26 - Deep Compression (Han et al. 2016) — edge_ai
+    '26,edge_ai,deep_compression_pruning_huffman,"Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding","Han, Mao, Dally",2016,ICLR,ImageNet,AlexNet / VGG-16,Top-5 accuracy,80.3%,"Three-stage compression pipeline: magnitude-based pruning + trained k-means weight sharing (4-8 bit codebook) + Huffman coding; compresses AlexNet 35x and VGG-16 49x with zero accuracy loss","Custom CSR-weight loader for inference is non-trivial; Huffman gain is modest (~20%); K-means centroids add runtime RAM overhead","Phase 14 pruning sweep before INT8 conversion; size-vs-AUC frontier includes prune-50%/75%/90% points; anchors the 12-MB INT8 budget justification",research-library/edge_ai/arxiv_han_2016_deep_compression.md,2026-07-28,han2016deepcompression',
+
+    # 27 - INT8 QAT (Jacob et al., 2018) — edge_ai
+    '27,edge_ai,int8_qat_integer_arithmetic,"Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference","Jacob, Kligys, Chen, Zhu, Tang, Howard, Adam, Kalenichenko",2018,CVPR,ImageNet-1k,ResNet-50 / MobileNet-V1,INT8 QAT Top-1,70.5%,"All arithmetic (conv, matmul, activations) uses INT8 with INT32 accumulators; per-channel weight scale + per-tensor activation scale; quantization-aware fine-tune (QAT) inserts fake-quant nodes and matches FP32 accuracy within 0.1%","QAT 1-5 epoch cost; PTQ alone loses ~1-3% AUC on small models; needs representative calibration set for PTQ","Phase 14 INT8+QAT path via torch.ao.quantization FX graph mode; QAT loop used to close PTQ gap on MobileNet and EfficientNet-B0",research-library/edge_ai/arxiv_jacob_2018_quantization.md,2026-07-28,jacob2018int8',
+
+    # 28 - GIN (Xu et al., 2019) — gnn
+    '28,gnn,gin_wl_test_expressiveness,"How Powerful are Graph Neural Networks? (GIN)","Xu, Hu, Leskovec, Jegelka",2019,ICLR,MUTAG / PROTEINS / IMDB-B / REDDIT-B / COLLAB,GIN (MLP aggregator with epsilon-learnable scalar),GIN accuracy,89.4% (MUTAG),"Proves neighborhood-aggregation GNN expressiveness is at most the 1-WL test; GIN MLP(sum-neighbor + epsilon*self) achieves this upper bound; distinguishes graphs GCN and GraphSAGE-mean cannot","WL bound is for anonymous node features; SLIC superpixel graphs may already be information-rich; GIN epsilon does not reduce over-smoothing","RQ3 GNN sweep 4th method alongside GCN and GAT and GraphSAGE; test WL-bound in minority-class experiment; pair with GAT for Phase 9",research-library/gnn/iclr_xu_2019_gin.md,2026-07-28,xu2019gin',
+
+    # 29 - GraphSAGE (Hamilton et al., 2017) — gnn
+    '29,gnn,graphsage_inductive_sampling,"Inductive Representation Learning on Large Graphs","Hamilton, Ying, Leskovec",2017,NeurIPS,PPI (inductive) + Reddit (inductive) + Citation (transductive),GraphSAGE-mean / GraphSAGE-LSTM / GraphSAGE-pool,GraphSAGE-mean F1,GraphSAGE-mean F1 59% on PPI,"Learns a neighborhood aggregator function (mean / max / LSTM / pool) per depth layer; transfers to unseen test nodes; neighbor sampling in mini-batches decouples memory from full graph size","Pool and LSTM aggregators slower but more powerful than mean; inductive assumption holds only if features at test nodes come from same distribution as training; not always achieve higher AUC vs CNN","RQ3 inductive graph recovery for test-time SLIC superpixel graphs; 1-line PyG SAGEConv drop-in alongside GCN and GAT and GIN",research-library/neurls_hamilton_2017_graphsage.md,2026-07-28,hamilton2017graphsage',
+
+    # 30 - Integrated Gradients (Sundararajan et al., 2017) — xai
+    '30,xai,integrated_gradients_axiomatic_attribution,"Axiomatic Attribution for Deep Networks","Sundararajan, Taly, Yan",2017,ICML,ImageNet val / phrase medical images,Integrated Gradients on VGG-16 / ResNet-50,attribution quality qualitative (visual),qualitative matches human intuition on object regions,"Integrated Gradients attributes every input feature to the output as the path integral between input and a baseline image; satisfies sensitivity and implementation invariance and completeness and symmetry-preserving axiomatic constraints; uniquely identified as the only path-integral attribution method","Choice of baseline is a free parameter; black baseline creates noise for medical images; saturated gradient violates sensitivity; speed is M forward passes per image (not scalable for large datasets)","Phase 12 XAI sweep third method alongside Grad-CAM and Grad-CAM++ via captum.attr.IntegratedGradients; anemia conjunctival ROI attributions provide clinical verifiability",research-library/xai/arxiv_sundararajan_2017_ig.md,2026-07-28,sundararajan2017ig',
+
+    # 31 - DINO (Caron et al., 2021) — ssl
+    '31,ssl,dino_self_distillation_vision_transformers,"Emerging Properties in Self-Supervised Vision Transformers","Caron, Touvron, Misra, Jegou, Mairal, Bojanowski, Joulin",2021,ICCV,ImageNet-1k (no labels),ViT-B/8 (teacher) + ViT-S/16 (student),Training epoch,82.8% (ViT-B/8 k-NN classification),"Self-distillation method where student predicts teacher softmax distribution via cross-entropy loss; teacher = EMA of student; no negatives and no momentum encoder; ViT features show clean semantic segmentation-like structure without supervised fine-tuning","Teacher EMA sensitivity to momentum scheduler; ViT-only; no established segmentation evaluation protocol; relies on large datasets; small-data regime untested (<100 medical images)","Plug into Phase 2 RQ2 as second non-contrastive SSL method (beside BYOL); pretraining with ViT-Tiny on ISIC training images for RQ3 pre-label image segmentation",research-library/ssl/caron_2021_dino.md,2026-07-28,caron2021dino',
+
+    # 32. MoCo-v3 (Chen et al., 2021) — ssl
+    '32,ssl,moco_v3_contrastive_vit,An Empirical Study of Training Self-Supervised Vision Transformers (MoCo-v3),"Chen, Xie, He",2021,ICCV,ImageNet-1k (no labels),ViT-B MoCo-v3,Linear-eval Top-1,76.5%,"Updates MoCo v2 two-branch contrastive framework for ViT backbone; symmetric loss both branches work as query and key with stop-grad; identifies patch-projection layer early freeze stabilization against transient loss spikes","Restricts to single ResNet-equivalent ViT-B baseline (not hierarchical); queue negatives relic from MoCo-v1/v2 epoch (non-fresh); base GPU requirement of 4-8 GPUs","RQ2 SSL sweep final method alongside SimCLR and MoCo-v2 and BYOL; stabilize ViT-based SSL on small-data (ISIC 1% labels); freeze patch-projection layer for first epoch trick applied to Phase 2 time-budget trials",research-library/ssl/arxiv_chen_2021_mocov3.md,2026-07-28,chen2021mocov3',
+]
+with p.open("a", encoding="utf-8", newline="\n") as f:
+    for r in rows:
+        f.write(r + "\n")
+print(f"Appended {len(rows)} rows -> {p}")
+lines = p.read_text(encoding="utf-8").splitlines()
+print(f"Total lines now: {len(lines)}")
+print("Last 3:")
+for line in lines[-3:]:
+    print("  ", line[:200], "..." if len(line)>200 else "")
